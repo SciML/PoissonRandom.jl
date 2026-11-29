@@ -10,3 +10,8 @@ arch = "x86"
 
 [QA]
 versions = ["lts", "1"]
+
+[Kernels]
+versions = ["lts", "1"]
+os = ["ubuntu-latest"]
+in_all = false

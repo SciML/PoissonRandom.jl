@@ -128,7 +128,14 @@ function procf(λ::Real, K::Int, s::Real)
 
     if K < 10
         px = -T(λ)
-        py = T(λ)^K / prod(2:K)
+        # K! as a plain loop: `prod(2:K)` lowers to Base's recursive pairwise
+        # `mapreduce_impl`, which OpenCL/SPIR-V back ends reject in kernels when
+        # bounds checks are forced on (e.g. KernelAbstractions' POCL CPU backend).
+        fact = 1
+        for k in 2:K
+            fact *= k
+        end
+        py = T(λ)^K / fact
     else
         δ = inv(T(12)) / K
         δ -= T(4.8) * δ^3
