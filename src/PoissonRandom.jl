@@ -189,6 +189,12 @@ pois_rand(rng::AbstractRNG, λ::Real) = λ < 6 ? count_rand(rng, λ) : ad_rand(r
     # PassthroughRNG for GPU compatibility
     pois_rand(PassthroughRNG(), 3.0)
     pois_rand(PassthroughRNG(), 50.0)
+    pois_rand(Random.Xoshiro(1), 3.0)
+    pois_rand(Random.Xoshiro(1), 50.0)
+    pois_rand(3.0f0)
+    pois_rand(50.0f0)
+    pois_rand(3)
+    pois_rand(50)
 end
 
 end # module
